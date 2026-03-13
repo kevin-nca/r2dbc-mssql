@@ -36,6 +36,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
  * Unit tests for {@link TdsSslHandler}.
@@ -65,6 +66,7 @@ class TdsSslHandlerUnitTests {
 
     @BeforeEach
     void setUp() {
+        when(this.ctx.alloc()).thenReturn(TestByteBufAllocator.TEST);
         this.handler.setSslHandler(this.sslHandler);
         this.handler.setState(SslState.CONNECTION);
     }

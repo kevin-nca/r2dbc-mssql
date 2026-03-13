@@ -339,11 +339,11 @@ public final class TdsSslHandler extends ChannelDuplexHandler {
                     // sub-chunk read
                     if (!Chunk.isCompletePacketAvailable(header, buffer)) {
 
-                        ByteBuf defragmented = buffer.alloc().buffer(header.getLength());
+                        ByteBuf defragmented = ctx.alloc().buffer(header.getLength());
                         defragmented.writeBytes(buffer);
                         buffer.release();
 
-                        this.chunk = new Chunk(header, defragmented, buffer.alloc().compositeBuffer());
+                        this.chunk = new Chunk(header, defragmented, ctx.alloc().compositeBuffer());
                         ctx.read();
                         return;
                     }
